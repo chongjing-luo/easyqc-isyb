@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "5747c0c2-4bc0-5572-8831-c0a9870f568a",
+    "scope": "project",
+    "display_order": 360,
+    "module": {
+        "name": "plot_r",
+        "label": "Own code: R",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "SCRIPT:r Rscript\nmc <- as.matrix(read.table(\"${ccs_dir}/${sub}/${moddir}/rest_mc.1D\"))\npar(mfrow = c(2, 1), mar = c(4, 4, 2, 1))\nmatplot(mc[, 1:3], type = \"l\", lty = 1, main = \"${easyqcid}\", xlab = \"\", ylab = \"rotation (deg)\")\nlegend(\"bottomleft\", c(\"roll\", \"pitch\", \"yaw\"), col = 1:3, lty = 1, bty = \"n\")\nmatplot(mc[, 4:6], type = \"l\", lty = 1, xlab = \"volume\", ylab = \"shift (mm)\")\nlegend(\"bottomleft\", c(\"superior\", \"left\", \"posterior\"), col = 1:3, lty = 1, bty = \"n\")",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "func",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

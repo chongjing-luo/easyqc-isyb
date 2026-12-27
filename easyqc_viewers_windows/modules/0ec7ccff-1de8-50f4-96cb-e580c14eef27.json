@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "0ec7ccff-1de8-50f4-96cb-e580c14eef27",
+    "scope": "project",
+    "display_order": 160,
+    "module": {
+        "name": "fsleyes_2_overlay",
+        "label": "FSLeyes 2: plus mask",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "wsl.exe -- bash -lic \"fsleyes ${wsl_data_dir}/SUBJECTS_DIR/${sub}/mri/orig/001.mgz ${wsl_data_dir}/SUBJECTS_DIR/${sub}/mri/mask.nii.gz -cm red -a 30\"",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "anat",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

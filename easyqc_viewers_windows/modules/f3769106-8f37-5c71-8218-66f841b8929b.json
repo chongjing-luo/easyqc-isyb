@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "f3769106-8f37-5c71-8218-66f841b8929b",
+    "scope": "project",
+    "display_order": 260,
+    "module": {
+        "name": "surfice_3_view",
+        "label": "Surf Ice 3: plus direction and colours",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "SCRIPT {surfice}\nimport gl\ngl.meshload(\"{hcp_dir}/{sub}/MNINonLinear/{sub}.L.pial.164k_fs_LR.surf.gii\")\ngl.meshcolor(190, 190, 190)\ngl.trackload(\"{tracts_dir}/AF_left.tck\")\ngl.trackprefs(20, 3, 0.5)\ngl.shaderxray(0.5, 0.7)\ngl.azimuthelevation(270, 10)\ngl.backcolor(255, 255, 255)\ngl.orientcubevisible(0)\ngl.scriptformvisible(0)",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "anat",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

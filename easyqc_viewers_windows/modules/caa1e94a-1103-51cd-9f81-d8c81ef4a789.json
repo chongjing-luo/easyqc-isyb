@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "caa1e94a-1103-51cd-9f81-d8c81ef4a789",
+    "scope": "project",
+    "display_order": 150,
+    "module": {
+        "name": "fsleyes_1_image",
+        "label": "FSLeyes 1: one image",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "wsl.exe -- bash -lic \"fsleyes ${wsl_data_dir}/BIDS/${path2file}/${filename}\"",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "anat",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

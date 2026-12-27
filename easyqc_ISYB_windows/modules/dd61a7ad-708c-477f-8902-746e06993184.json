@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "dd61a7ad-708c-477f-8902-746e06993184",
+    "scope": "project",
+    "display_order": 40,
+    "module": {
+        "name": "checkSFC",
+        "label": "checkSFC",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "\"${wb_view}\" -style Fusion -no-recent-files-dialog \"${surfmodalL}\" \"${surfmodalR}\" \"${sfc_dir}/${easyqcid}/wholemaps.dscalar.nii\"",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-2",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "func",
+                            "condition_id": "filter-2",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

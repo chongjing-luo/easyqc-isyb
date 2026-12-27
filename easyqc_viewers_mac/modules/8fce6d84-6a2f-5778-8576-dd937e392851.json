@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "8fce6d84-6a2f-5778-8576-dd937e392851",
+    "scope": "project",
+    "display_order": 170,
+    "module": {
+        "name": "fsleyes_3_layout",
+        "label": "FSLeyes 3: plus range, outline and layout",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "\"${fsleyes}\" -s ortho -lo horizontal -hc \\\n  \"${subjects_dir}/${sub}/mri/orig/001.mgz\" -dr 0 3500 \\\n  \"${subjects_dir}/${sub}/mri/mask.nii.gz\" -ot mask -mc 1 0 0 -o -w 3",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "anat",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

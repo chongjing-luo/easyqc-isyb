@@ -1,0 +1,1796 @@
+{
+    "schema_version": 3,
+    "constants": {
+        "data_dir": "{project_dir}/..",
+        "bids_dir": "${data_dir}/BIDS",
+        "ccs_dir": "${data_dir}/CCS_DIR",
+        "subjects_dir": "${data_dir}/SUBJECTS_DIR",
+        "hcp_dir": "${data_dir}/HCP_DIR",
+        "sfc_dir": "${data_dir}/SFC",
+        "surfmodalL": "${data_dir}/surfmodels/S1200.L.inflated_MSMAll.32k_fs_LR.surf.gii",
+        "surfmodalR": "${data_dir}/surfmodels/S1200.R.inflated_MSMAll.32k_fs_LR.surf.gii",
+        "TEMPLATE_SCENE": "${hcp_dir}/001/MNINonLinear/Results/rest/template.scene",
+        "TEMPLATE_SFC": "${hcp_dir}/001/MNINonLinear/Results/rest/template_sfc.scene",
+        "tracts_dir": "{project_dir}/../viewer_examples/tracts",
+        "reports_dir": "{project_dir}/../viewer_examples/reports",
+        "pictures_dir": "{project_dir}/../viewer_examples/reports/figures",
+        "mricrogl_dir": "/Applications/MRIcroGL.app/Contents/MacOS/MRIcroGL",
+        "wb_view": "/Applications/workbench/bin_macosxub/wb_view",
+        "fsleyes": "fsleyes",
+        "itksnap": "/Applications/ITK-SNAP.app/Contents/MacOS/ITK-SNAP",
+        "mrview": "/Applications/mrtrix3/bin/mrview",
+        "surfice": "/Applications/Surfice/surfice.app/Contents/MacOS/surfice",
+        "dsi_studio": "/Applications/dsi_studio.app/Contents/MacOS/dsi_studio",
+        "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "python": "python3"
+    },
+    "variables": {},
+    "var_select_filter": null,
+    "select_filter": null,
+    "qcmodule": {
+        "1": {
+            "name": "freeview_1_volume",
+            "label": "Freeview 1: one image",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "freeview -v ${subjects_dir}/${sub}/mri/orig/001.mgz",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "2": {
+            "name": "freeview_2_surface",
+            "label": "Freeview 2: plus surfaces",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "freeview \\\n  -v ${subjects_dir}/${sub}/mri/orig/001.mgz \\\n  -f ${subjects_dir}/${sub}/surf/lh.white \\\n     ${subjects_dir}/${sub}/surf/rh.white \\\n     ${subjects_dir}/${sub}/surf/lh.pial \\\n     ${subjects_dir}/${sub}/surf/rh.pial",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "3": {
+            "name": "freeview_3_annot",
+            "label": "Freeview 3: plus annot and colours",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "freeview \\\n  -v ${subjects_dir}/${sub}/mri/orig/001.mgz:grayscale=0,3500 \\\n  -f ${subjects_dir}/${sub}/surf/lh.white:edgecolor=red \\\n     ${subjects_dir}/${sub}/surf/rh.white:edgecolor=red \\\n     ${subjects_dir}/${sub}/surf/lh.pial:edgecolor=overlay:annot=${subjects_dir}/${sub}/label/lh.aparc.annot \\\n     ${subjects_dir}/${sub}/surf/rh.pial:edgecolor=overlay:annot=${subjects_dir}/${sub}/label/rh.aparc.annot",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "4": {
+            "name": "freeview_4_window",
+            "label": "Freeview 4: plus mask and window",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "freeview -layout 4 -viewport axial -viewsize 800 750 -zoom 1.5 -hide-3d-slices \\\n  -v ${subjects_dir}/${sub}/mri/orig/001.mgz:grayscale=0,3500 \\\n     ${subjects_dir}/${sub}/mri/mask.nii.gz:colormap=heat:heatscale=0.1,0.5,1:opacity=0.3 \\\n  -f ${subjects_dir}/${sub}/surf/lh.white:edgecolor=red \\\n     ${subjects_dir}/${sub}/surf/rh.white:edgecolor=red \\\n     ${subjects_dir}/${sub}/surf/lh.pial:edgecolor=overlay:annot=${subjects_dir}/${sub}/label/lh.aparc.annot \\\n     ${subjects_dir}/${sub}/surf/rh.pial:edgecolor=overlay:annot=${subjects_dir}/${sub}/label/rh.aparc.annot",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "5": {
+            "name": "freeview_5_registration",
+            "label": "Freeview 5: functional on structural image",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "freeview -layout 4 -viewport axial -viewsize 800 750 -zoom 1.5 -hide-3d-slices \\\n  -v ${subjects_dir}/${sub}/mri/orig/001.mgz:grayscale=0,3500 \\\n     ${ccs_dir}/${sub}/${moddir}/reg/mean_func2norm.nii.gz:opacity=0.6 \\\n  -f ${subjects_dir}/${sub}/surf/lh.white:edgecolor=red \\\n     ${subjects_dir}/${sub}/surf/rh.white:edgecolor=red",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "6": {
+            "name": "mricrogl_1_image",
+            "label": "MRIcroGL 1: one image",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${mricrogl_dir}\" \"${bids_dir}/${path2file}/${filename}\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "7": {
+            "name": "mricrogl_2_overlay",
+            "label": "MRIcroGL 2: plus mask",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "SCRIPT {mricrogl_dir}\nimport gl\ngl.loadimage(\"{subjects_dir}/{sub}/mri/orig/001.mgz\")\ngl.overlayload(\"{subjects_dir}/{sub}/mri/mask.nii.gz\")\ngl.opacity(1, 30)",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "8": {
+            "name": "mricrogl_3_window",
+            "label": "MRIcroGL 3: plus colours and window",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "SCRIPT {mricrogl_dir}\nimport gl\ngl.windowposition(0, 0, 1400, 1000)\ngl.toolformvisible(0)\ngl.scriptformvisible(0)\ngl.loadimage(\"{subjects_dir}/{sub}/mri/orig/001.mgz\")\ngl.minmax(0, 0, 3500)\ngl.overlayload(\"{subjects_dir}/{sub}/mri/mask.nii.gz\")\ngl.colorname(1, \"1red\")\ngl.opacity(1, 30)\ngl.colorbarposition(0)\ngl.orthoviewmm(15, -10, 115)",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "9": {
+            "name": "mricrogl_4_mosaic",
+            "label": "MRIcroGL 4: many slices at once",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "SCRIPT {mricrogl_dir}\nimport gl\ngl.windowposition(0, 0, 1400, 1000)\ngl.toolformvisible(0)\ngl.scriptformvisible(0)\ngl.loadimage(\"{subjects_dir}/{sub}/mri/orig/001.mgz\")\ngl.minmax(0, 0, 3500)\ngl.overlayload(\"{subjects_dir}/{sub}/mri/mask.nii.gz\")\ngl.colorname(1, \"1red\")\ngl.opacity(1, 30)\ngl.colorbarposition(0)\ngl.mosaic(\"A 65 80 95 110; 125 140 155 170\")",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "10": {
+            "name": "wbview_1_image",
+            "label": "wb_view 1: one image",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${wb_view}\" -style Fusion \"${hcp_dir}/${sub}/MNINonLinear/T1w.nii.gz\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "11": {
+            "name": "wbview_2_files",
+            "label": "wb_view 2: images and own surfaces, window",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${wb_view}\" -style Fusion -no-recent-files-dialog -window-size 1400 900 -window-pos 50 50 \\\n  \"${hcp_dir}/${sub}/MNINonLinear/T1w.nii.gz\" \\\n  \"${hcp_dir}/${sub}/MNINonLinear/Results/${moddir}/${moddir}.nii.gz\" \\\n  \"${hcp_dir}/${sub}/MNINonLinear/${sub}.L.white.164k_fs_LR.surf.gii\" \\\n  \"${hcp_dir}/${sub}/MNINonLinear/${sub}.R.white.164k_fs_LR.surf.gii\" \\\n  \"${hcp_dir}/${sub}/MNINonLinear/${sub}.L.pial.164k_fs_LR.surf.gii\" \\\n  \"${hcp_dir}/${sub}/MNINonLinear/${sub}.R.pial.164k_fs_LR.surf.gii\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "12": {
+            "name": "wbview_3_scene",
+            "label": "wb_view 3: saved scene for every entry",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "SCENE=\"${hcp_dir}/${sub}/MNINonLinear/Results/${moddir}/hcp_qc.scene\"\nsed \"s/001/${sub}/g; s/rest/${moddir}/g\" \"${TEMPLATE_SCENE}\" > \"$SCENE\" &&\n  \"${wb_view}\" -style Fusion -scene-load-hd \"$SCENE\" 1",
+            "interper": "shell",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "13": {
+            "name": "wbview_4_map_scene",
+            "label": "wb_view 4: scene for a surface map",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "SCENE=\"${hcp_dir}/${sub}/MNINonLinear/Results/${moddir}/sfc_qc.scene\"\nsed \"s/001_rest01/${easyqcid}/g\" \"${TEMPLATE_SFC}\" > \"$SCENE\" &&\n  \"${wb_view}\" -style Fusion -scene-load-hd \"$SCENE\" 1",
+            "interper": "shell",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "14": {
+            "name": "wbview_5_map_files",
+            "label": "wb_view 5: map and standard surfaces, no scene",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${wb_view}\" -style Fusion -no-recent-files-dialog \\\n  \"${surfmodalL}\" \"${surfmodalR}\" \\\n  \"${sfc_dir}/${easyqcid}/wholemaps.dscalar.nii\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "15": {
+            "name": "fsleyes_1_image",
+            "label": "FSLeyes 1: one image",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${fsleyes}\" \"${bids_dir}/${path2file}/${filename}\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "16": {
+            "name": "fsleyes_2_overlay",
+            "label": "FSLeyes 2: plus mask",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${fsleyes}\" \"${subjects_dir}/${sub}/mri/orig/001.mgz\" \"${subjects_dir}/${sub}/mri/mask.nii.gz\" -cm red -a 30",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "17": {
+            "name": "fsleyes_3_layout",
+            "label": "FSLeyes 3: plus range, outline and layout",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${fsleyes}\" -s ortho -lo horizontal -hc \\\n  \"${subjects_dir}/${sub}/mri/orig/001.mgz\" -dr 0 3500 \\\n  \"${subjects_dir}/${sub}/mri/mask.nii.gz\" -ot mask -mc 1 0 0 -o -w 3",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "18": {
+            "name": "itksnap_1_image",
+            "label": "ITK-SNAP 1: one image",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${itksnap}\" -g \"${ccs_dir}/${sub}/${moddir}/reg/mean_func2norm.nii.gz\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "19": {
+            "name": "itksnap_2_segmentation",
+            "label": "ITK-SNAP 2: plus segmentation",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${itksnap}\" -g \"${ccs_dir}/${sub}/${moddir}/reg/mean_func2norm.nii.gz\" -s \"${subjects_dir}/${sub}/mri/mask.nii.gz\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "20": {
+            "name": "itksnap_3_window",
+            "label": "ITK-SNAP 3: plus window and zoom",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${itksnap}\" --geometry 1400x950+0+0 -z 2 \\\n  -g \"${ccs_dir}/${sub}/${moddir}/reg/mean_func2norm.nii.gz\" \\\n  -s \"${subjects_dir}/${sub}/mri/mask.nii.gz\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "21": {
+            "name": "mrview_1_image",
+            "label": "mrview 1: one image",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${mrview}\" \"${hcp_dir}/${sub}/MNINonLinear/T1w.nii.gz\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "22": {
+            "name": "mrview_2_tracts",
+            "label": "mrview 2: plus streamlines",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${mrview}\" \"${hcp_dir}/${sub}/MNINonLinear/T1w.nii.gz\" \\\n  -tractography.load \"${tracts_dir}/CST.tck\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "23": {
+            "name": "mrview_3_window",
+            "label": "mrview 3: plus views, range and window",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${mrview}\" \"${hcp_dir}/${sub}/MNINonLinear/T1w.nii.gz\" \\\n  -mode 2 -size 1200,900 -position 0,0 -intensity_range 0,200 -focus 24,-20,20 \\\n  -tractography.load \"${tracts_dir}/CST.tck\" -tractography.slab 10 -tractography.thickness 0.2 \\\n  -tractography.load \"${tracts_dir}/CC.tck\" -tractography.slab 10",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "24": {
+            "name": "surfice_1_surface",
+            "label": "Surf Ice 1: one surface",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${surfice}\" \"${hcp_dir}/${sub}/MNINonLinear/${sub}.L.pial.164k_fs_LR.surf.gii\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "25": {
+            "name": "surfice_2_tracts",
+            "label": "Surf Ice 2: plus streamlines",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "SCRIPT {surfice}\nimport gl\ngl.meshload(\"{hcp_dir}/{sub}/MNINonLinear/{sub}.L.pial.164k_fs_LR.surf.gii\")\ngl.trackload(\"{tracts_dir}/AF_left.tck\")\ngl.shaderxray(0.7, 0.6)",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "26": {
+            "name": "surfice_3_view",
+            "label": "Surf Ice 3: plus direction and colours",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "SCRIPT {surfice}\nimport gl\ngl.meshload(\"{hcp_dir}/{sub}/MNINonLinear/{sub}.L.pial.164k_fs_LR.surf.gii\")\ngl.meshcolor(190, 190, 190)\ngl.trackload(\"{tracts_dir}/AF_left.tck\")\ngl.trackprefs(20, 3, 0.5)\ngl.shaderxray(0.5, 0.7)\ngl.azimuthelevation(270, 10)\ngl.backcolor(255, 255, 255)\ngl.orientcubevisible(0)\ngl.scriptformvisible(0)",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "27": {
+            "name": "dsistudio_1_image",
+            "label": "DSI Studio 1: one image",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${dsi_studio}\" \"${hcp_dir}/${sub}/MNINonLinear/T1w.nii.gz\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "28": {
+            "name": "dsistudio_2_tracts",
+            "label": "DSI Studio 2: image and streamlines",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${dsi_studio}\" --action=vis --stay_open=1 \\\n  --source=\"${hcp_dir}/${sub}/MNINonLinear/T1w.nii.gz\" \\\n  --cmd=\"open_tract,${tracts_dir}/CST.tck\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "29": {
+            "name": "dsistudio_3_view",
+            "label": "DSI Studio 3: plus direction and zoom",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${dsi_studio}\" --action=vis --stay_open=1 \\\n  --source=\"${hcp_dir}/${sub}/MNINonLinear/T1w.nii.gz\" \\\n  --cmd=\"open_tract,${tracts_dir}/CST.tck+set_view,1+set_zoom,1\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "30": {
+            "name": "folder_open",
+            "label": "Open the entry's folder",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "open \"${subjects_dir}/${sub}\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "31": {
+            "name": "picture_open",
+            "label": "Open a picture",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "open \"${pictures_dir}/${easyqcid}.png\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "32": {
+            "name": "webpage_1_open",
+            "label": "Web page 1: default browser",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "open \"${reports_dir}/${easyqcid}.html\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "33": {
+            "name": "webpage_2_window",
+            "label": "Web page 2: a window of its own",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${browser}\" --new-window \"${reports_dir}/${easyqcid}.html\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "34": {
+            "name": "plot_python",
+            "label": "Own code: Python",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "SCRIPT {python}\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nmc = np.loadtxt(\"${ccs_dir}/${sub}/${moddir}/rest_mc.1D\")\nfig, (top, bottom) = plt.subplots(2, 1, figsize=(10, 6), sharex=True)\ntop.plot(mc[:, :3])\ntop.set(title=\"${easyqcid}\", ylabel=\"rotation (deg)\")\ntop.legend([\"roll\", \"pitch\", \"yaw\"])\nbottom.plot(mc[:, 3:])\nbottom.set(xlabel=\"volume\", ylabel=\"shift (mm)\")\nbottom.legend([\"superior\", \"left\", \"posterior\"])\nplt.show()",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "35": {
+            "name": "plot_matlab",
+            "label": "Own code: MATLAB",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "SCRIPT:matlab matlab\nmc = load('-ascii', '${ccs_dir}/${sub}/${moddir}/rest_mc.1D');\nfigure('Position', [100 100 1000 600]);\nsubplot(2, 1, 1); plot(mc(:, 1:3)); ylabel('rotation (deg)');\ntitle('${easyqcid}', 'Interpreter', 'none'); legend('roll', 'pitch', 'yaw');\nsubplot(2, 1, 2); plot(mc(:, 4:6)); ylabel('shift (mm)'); xlabel('volume');\nlegend('superior', 'left', 'posterior');",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "36": {
+            "name": "plot_r",
+            "label": "Own code: R",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "SCRIPT:r Rscript\nmc <- as.matrix(read.table(\"${ccs_dir}/${sub}/${moddir}/rest_mc.1D\"))\npar(mfrow = c(2, 1), mar = c(4, 4, 2, 1))\nmatplot(mc[, 1:3], type = \"l\", lty = 1, main = \"${easyqcid}\", xlab = \"\", ylab = \"rotation (deg)\")\nlegend(\"bottomleft\", c(\"roll\", \"pitch\", \"yaw\"), col = 1:3, lty = 1, bty = \"n\")\nmatplot(mc[, 4:6], type = \"l\", lty = 1, xlab = \"volume\", ylab = \"shift (mm)\")\nlegend(\"bottomleft\", c(\"superior\", \"left\", \"posterior\"), col = 1:3, lty = 1, bty = \"n\")",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-1",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-1",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        }
+    }
+}

@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "73c277ab-042f-59c4-a5c7-7859a974a4d9",
+    "scope": "project",
+    "display_order": 30,
+    "module": {
+        "name": "freeview_3_annot",
+        "label": "Freeview 3: plus annot and colours",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "wsl.exe -- bash -lic \"freeview \\\n  -v ${wsl_data_dir}/SUBJECTS_DIR/${sub}/mri/orig/001.mgz:grayscale=0,3500 \\\n  -f ${wsl_data_dir}/SUBJECTS_DIR/${sub}/surf/lh.white:edgecolor=red \\\n     ${wsl_data_dir}/SUBJECTS_DIR/${sub}/surf/rh.white:edgecolor=red \\\n     ${wsl_data_dir}/SUBJECTS_DIR/${sub}/surf/lh.pial:edgecolor=overlay:annot=${wsl_data_dir}/SUBJECTS_DIR/${sub}/label/lh.aparc.annot \\\n     ${wsl_data_dir}/SUBJECTS_DIR/${sub}/surf/rh.pial:edgecolor=overlay:annot=${wsl_data_dir}/SUBJECTS_DIR/${sub}/label/rh.aparc.annot\"",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "anat",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

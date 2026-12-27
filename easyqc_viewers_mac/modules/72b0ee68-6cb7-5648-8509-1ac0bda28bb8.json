@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "72b0ee68-6cb7-5648-8509-1ac0bda28bb8",
+    "scope": "project",
+    "display_order": 50,
+    "module": {
+        "name": "freeview_5_registration",
+        "label": "Freeview 5: functional on structural image",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "freeview -layout 4 -viewport axial -viewsize 800 750 -zoom 1.5 -hide-3d-slices \\\n  -v ${subjects_dir}/${sub}/mri/orig/001.mgz:grayscale=0,3500 \\\n     ${ccs_dir}/${sub}/${moddir}/reg/mean_func2norm.nii.gz:opacity=0.6 \\\n  -f ${subjects_dir}/${sub}/surf/lh.white:edgecolor=red \\\n     ${subjects_dir}/${sub}/surf/rh.white:edgecolor=red",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "func",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

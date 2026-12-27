@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "5ba7f42b-00dc-5bfc-9795-374c6a2c2b9b",
+    "scope": "project",
+    "display_order": 230,
+    "module": {
+        "name": "mrview_3_window",
+        "label": "mrview 3: plus views, range and window",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "\"${mrview}\" \"${hcp_dir}/${sub}/MNINonLinear/T1w.nii.gz\" \\\n  -mode 2 -size 1200,900 -position 0,0 -intensity_range 0,200 -focus 24,-20,20 \\\n  -tractography.load \"${tracts_dir}/CST.tck\" -tractography.slab 10 -tractography.thickness 0.2 \\\n  -tractography.load \"${tracts_dir}/CC.tck\" -tractography.slab 10",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "anat",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

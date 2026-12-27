@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "01644c1b-93c9-54aa-8075-347a02cd14c6",
+    "scope": "project",
+    "display_order": 100,
+    "module": {
+        "name": "wbview_1_image",
+        "label": "wb_view 1: one image",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "\"${wb_view}\" -style Fusion \"${hcp_dir}/${sub}/MNINonLinear/T1w.nii.gz\"",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "func",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

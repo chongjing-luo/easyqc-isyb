@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "e90e7e88-a8da-528a-9916-f24a29a84290",
+    "scope": "project",
+    "display_order": 120,
+    "module": {
+        "name": "wbview_3_scene",
+        "label": "wb_view 3: saved scene for every entry",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "SCENE=\"${hcp_dir}/${sub}/MNINonLinear/Results/${moddir}/hcp_qc.scene\"\nsed \"s/001/${sub}/g; s/rest/${moddir}/g\" \"${TEMPLATE_SCENE}\" > \"$SCENE\" &&\n  \"${wb_view}\" -style Fusion -scene-load-hd \"$SCENE\" 1",
+        "interper": "shell",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "func",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

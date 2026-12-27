@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "aa4a686c-bac3-5039-b7a2-48fd45a6bd29",
+    "scope": "project",
+    "display_order": 340,
+    "module": {
+        "name": "plot_python",
+        "label": "Own code: Python",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "SCRIPT {python}\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nmc = np.loadtxt(\"${ccs_dir}/${sub}/${moddir}/rest_mc.1D\")\nfig, (top, bottom) = plt.subplots(2, 1, figsize=(10, 6), sharex=True)\ntop.plot(mc[:, :3])\ntop.set(title=\"${easyqcid}\", ylabel=\"rotation (deg)\")\ntop.legend([\"roll\", \"pitch\", \"yaw\"])\nbottom.plot(mc[:, 3:])\nbottom.set(xlabel=\"volume\", ylabel=\"shift (mm)\")\nbottom.legend([\"superior\", \"left\", \"posterior\"])\nplt.show()",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "func",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

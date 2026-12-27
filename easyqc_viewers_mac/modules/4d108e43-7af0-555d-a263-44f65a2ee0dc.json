@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "4d108e43-7af0-555d-a263-44f65a2ee0dc",
+    "scope": "project",
+    "display_order": 20,
+    "module": {
+        "name": "freeview_2_surface",
+        "label": "Freeview 2: plus surfaces",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "freeview \\\n  -v ${subjects_dir}/${sub}/mri/orig/001.mgz \\\n  -f ${subjects_dir}/${sub}/surf/lh.white \\\n     ${subjects_dir}/${sub}/surf/rh.white \\\n     ${subjects_dir}/${sub}/surf/lh.pial \\\n     ${subjects_dir}/${sub}/surf/rh.pial",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "anat",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

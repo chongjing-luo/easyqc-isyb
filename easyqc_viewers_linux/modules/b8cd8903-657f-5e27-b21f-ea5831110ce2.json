@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "b8cd8903-657f-5e27-b21f-ea5831110ce2",
+    "scope": "project",
+    "display_order": 250,
+    "module": {
+        "name": "surfice_2_tracts",
+        "label": "Surf Ice 2: plus streamlines",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "SCRIPT {surfice}\nimport gl\ngl.meshload(\"{hcp_dir}/{sub}/MNINonLinear/{sub}.L.pial.164k_fs_LR.surf.gii\")\ngl.trackload(\"{tracts_dir}/AF_left.tck\")\ngl.shaderxray(0.7, 0.6)",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "anat",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

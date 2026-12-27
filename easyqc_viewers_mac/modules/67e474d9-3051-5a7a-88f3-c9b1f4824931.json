@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "67e474d9-3051-5a7a-88f3-c9b1f4824931",
+    "scope": "project",
+    "display_order": 140,
+    "module": {
+        "name": "wbview_5_map_files",
+        "label": "wb_view 5: map and standard surfaces, no scene",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "\"${wb_view}\" -style Fusion -no-recent-files-dialog \\\n  \"${surfmodalL}\" \"${surfmodalR}\" \\\n  \"${sfc_dir}/${easyqcid}/wholemaps.dscalar.nii\"",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "func",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

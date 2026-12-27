@@ -1,7 +1,6 @@
 {
     "schema_version": 3,
     "constants": {
-        "mricrogl_dir": "/opt/MRIcroGL/MRIcroGL",
         "data_dir": "{project_dir}/..",
         "bids_dir": "${data_dir}/BIDS",
         "ccs_dir": "${data_dir}/CCS_DIR",
@@ -10,79 +9,12 @@
         "sfc_dir": "${data_dir}/SFC",
         "TEMPLATE_SCENE": "${data_dir}/HCP_DIR/001/MNINonLinear/Results/rest/template.scene",
         "surfmodalL": "${data_dir}/surfmodels/S1200.L.inflated_MSMAll.32k_fs_LR.surf.gii",
-        "surfmodalR": "${data_dir}/surfmodels/S1200.R.inflated_MSMAll.32k_fs_LR.surf.gii"
+        "surfmodalR": "${data_dir}/surfmodels/S1200.R.inflated_MSMAll.32k_fs_LR.surf.gii",
+        "mricrogl_dir": "/opt/MRIcroGL/MRIcroGL"
     },
     "variables": {},
     "var_select_filter": null,
     "select_filter": null,
-    "result_associations": [
-        {
-            "rule_id": "04c9fb02-1a76-42d5-9a8d-d9590f399fe2",
-            "name": "anat",
-            "keys": [
-                [
-                    "sub",
-                    "sub"
-                ]
-            ],
-            "fields": [
-                [
-                    "anatprep.rater1.score1",
-                    "headmotion"
-                ],
-                [
-                    "anatprep.rater1.score2",
-                    "skullstrip"
-                ],
-                [
-                    "anatprep.rater1.score3",
-                    "fsrecon"
-                ]
-            ],
-            "source_filter": {
-                "schema_version": 1,
-                "group_join": "all",
-                "groups": [
-                    {
-                        "group_id": "group-2",
-                        "join": "all",
-                        "conditions": [
-                            {
-                                "column": "mod",
-                                "operator": "==",
-                                "value": "anat",
-                                "condition_id": "filter-2",
-                                "enabled": true
-                            }
-                        ]
-                    }
-                ]
-            },
-            "target_filter": {
-                "schema_version": 1,
-                "group_join": "all",
-                "groups": [
-                    {
-                        "group_id": "group-2",
-                        "join": "all",
-                        "conditions": [
-                            {
-                                "column": "mod",
-                                "operator": "==",
-                                "value": "func",
-                                "condition_id": "filter-2",
-                                "enabled": true
-                            }
-                        ]
-                    }
-                ]
-            },
-            "trim": true,
-            "ignore_case": true,
-            "discriminator": null,
-            "output_suffix": null
-        }
-    ],
     "qcmodule": {
         "1": {
             "name": "anatomy",
@@ -199,22 +131,12 @@
             "button": {},
             "commands": {
                 "1": {
-                    "code": "SCRIPT {mricrogl_dir}\nimport gl\ngl.windowposition(0,0,1400,1000)\ngl.loadimage(\"{bids_dir}/${path2file}/${filename}\")\ngl.opacity(1,30)",
+                    "code": "SCRIPT {mricrogl_dir}\nimport gl\ngl.windowposition(0,0,1400,1000)\ngl.loadimage(\"{bids_dir}/${path2file}/${filename}\")",
                     "interper": "direct"
                 },
                 "2": {
                     "code": "freeview --layout 4 --viewsize 900 800 \\\n  -viewport axial \\\n  -v ${subjects_dir}/${sub}/mri/orig/001.mgz:opacity=1:grayscale=0,3500  \\\n   {subjects_dir}/{sub}/mri/mask.nii.gz:colormap=jet:opacity=0.3 \\\n  -zoom 1.5 \\\n  -f ${subjects_dir}/${sub}/surf/lh.pial:edgecolor=overlay:annot=${subjects_dir}/${sub}/label/lh.aparc.annot \\\n     ${subjects_dir}/${sub}/surf/rh.pial:edgecolor=overlay:annot=${subjects_dir}/${sub}/label/rh.aparc.annot \\\n     ${subjects_dir}/${sub}/surf/lh.white:edgecolor=red:annot=${subjects_dir}/${sub}/label/lh.aparc.annot \\\n     ${subjects_dir}/${sub}/surf/rh.white:edgecolor=red:annot=${subjects_dir}/${sub}/label/rh.aparc.annot \\\n  --hide-3d-slices",
-                    "interper": "shell",
-                    "software": [
-                        {
-                            "name": "MRIcroGL",
-                            "version": "1.2.0"
-                        },
-                        {
-                            "name": "Freeview",
-                            "version": "6.0.0"
-                        }
-                    ]
+                    "interper": "shell"
                 }
             }
         },
@@ -269,13 +191,7 @@
             "code_exe": null,
             "time": null,
             "notes": null,
-            "button": {},
-            "software": [
-                {
-                    "name": "wb_view",
-                    "version": "1.5.0"
-                }
-            ]
+            "button": {}
         },
         "4": {
             "name": "checkSFC",
@@ -326,5 +242,82 @@
             "notes": null,
             "button": {}
         }
-    }
+    },
+    "result_associations": [
+        {
+            "rule_id": "04c9fb02-1a76-42d5-9a8d-d9590f399fe2",
+            "name": "anat",
+            "keys": [
+                [
+                    "sub",
+                    "sub"
+                ]
+            ],
+            "fields": [
+                [
+                    "anatprep.rater1.score1",
+                    "headmotion"
+                ],
+                [
+                    "anatprep.rater1.score2",
+                    "skullstrip"
+                ],
+                [
+                    "anatprep.rater1.score3",
+                    "fsrecon"
+                ]
+            ],
+            "source_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-2",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-2",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "target_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-2",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-2",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "trim": true,
+            "ignore_case": true,
+            "discriminator": null,
+            "output_suffix": null
+        }
+    ],
+    "result_columns": [
+        {
+            "names": [
+                "passQC"
+            ],
+            "kind": "python",
+            "source": "cols = [\"headmotion\", \"skullstrip\", \"fsrecon\",\n        \"coregistrationHCP.rater1.score1\", \"checkSFC.rater1.score1\"]\nscores = df[cols].apply(pd.to_numeric, errors=\"coerce\")\ndone = (df[\"mod\"] == \"func\") & scores.notna().all(axis=1)\ndf[\"passQC\"] = (scores >= 2).all(axis=1).where(done)\n"
+        }
+    ]
 }

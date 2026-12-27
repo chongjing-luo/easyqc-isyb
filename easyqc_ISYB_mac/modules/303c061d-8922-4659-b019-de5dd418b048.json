@@ -1,0 +1,81 @@
+{
+    "schema_version": 1,
+    "module_id": "303c061d-8922-4659-b019-de5dd418b048",
+    "scope": "project",
+    "display_order": 20,
+    "module": {
+        "name": "anatprep",
+        "label": "anatprep",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            },
+            "2": {
+                "label": "prepfailed",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "headmotion",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            },
+            "2": {
+                "label": "skullstrip",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            },
+            "3": {
+                "label": "fsrecon",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": null,
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-2",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "moddir",
+                            "operator": "startswith",
+                            "value": "anat",
+                            "condition_id": "filter-2",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {},
+        "commands": {
+            "1": {
+                "code": "SCRIPT {mricrogl_dir}\nimport gl\ngl.windowposition(0,0,1400,1000)\ngl.loadimage(\"{bids_dir}/${path2file}/${filename}\")",
+                "interper": "direct"
+            },
+            "2": {
+                "code": "freeview --layout 4 --viewsize 900 800 \\\n  -viewport axial \\\n  -v ${subjects_dir}/${sub}/mri/orig/001.mgz:opacity=1:grayscale=0,3500  \\\n   {subjects_dir}/{sub}/mri/mask.nii.gz:colormap=jet:opacity=0.3 \\\n  -zoom 1.5 \\\n  -f ${subjects_dir}/${sub}/surf/lh.pial:edgecolor=overlay:annot=${subjects_dir}/${sub}/label/lh.aparc.annot \\\n     ${subjects_dir}/${sub}/surf/rh.pial:edgecolor=overlay:annot=${subjects_dir}/${sub}/label/rh.aparc.annot \\\n     ${subjects_dir}/${sub}/surf/lh.white:edgecolor=red:annot=${subjects_dir}/${sub}/label/lh.aparc.annot \\\n     ${subjects_dir}/${sub}/surf/rh.white:edgecolor=red:annot=${subjects_dir}/${sub}/label/rh.aparc.annot \\\n  --hide-3d-slices",
+                "interper": "shell"
+            }
+        }
+    }
+}

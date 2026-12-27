@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "c7d30752-7fc9-5a2b-a6a4-3f4fda33ebc4",
+    "scope": "project",
+    "display_order": 10,
+    "module": {
+        "name": "freeview_1_volume",
+        "label": "Freeview 1: one image",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "wsl.exe -- bash -lic \"freeview -v ${wsl_data_dir}/SUBJECTS_DIR/${sub}/mri/orig/001.mgz\"",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "anat",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

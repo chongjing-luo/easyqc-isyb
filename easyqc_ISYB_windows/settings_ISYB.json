@@ -1,0 +1,325 @@
+{
+    "schema_version": 3,
+    "constants": {
+        "data_dir": "{project_dir}/..",
+        "bids_dir": "${data_dir}/BIDS",
+        "ccs_dir": "${data_dir}/CCS_DIR",
+        "subjects_dir": "${data_dir}/SUBJECTS_DIR",
+        "hcp_dir": "${data_dir}/HCP_DIR",
+        "sfc_dir": "${data_dir}/SFC",
+        "TEMPLATE_SCENE": "${data_dir}/HCP_DIR/001/MNINonLinear/Results/rest/template.scene",
+        "surfmodalL": "${data_dir}/surfmodels/S1200.L.inflated_MSMAll.32k_fs_LR.surf.gii",
+        "surfmodalR": "${data_dir}/surfmodels/S1200.R.inflated_MSMAll.32k_fs_LR.surf.gii",
+        "mricrogl_dir": "C:/MRIcroGL/MRIcroGL.exe",
+        "wb_view": "C:/workbench/bin_windows64/wb_view.exe",
+        "wsl_data_dir": "/mnt/c/ISYB"
+    },
+    "variables": {},
+    "var_select_filter": null,
+    "select_filter": null,
+    "qcmodule": {
+        "1": {
+            "name": "anatomy",
+            "label": "anatomy",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "review",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "Score1",
+                    "num": "1-3",
+                    "num_": "1,2,3",
+                    "value": null
+                }
+            },
+            "code": "wsl.exe -- bash -lic \"freeview -v ${wsl_data_dir}/SUBJECTS_DIR/${sub}/mri/orig/001.mgz\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-2",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-2",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "2": {
+            "name": "anatprep",
+            "label": "anatprep",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                },
+                "2": {
+                    "label": "prepfailed",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "headmotion",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                },
+                "2": {
+                    "label": "skullstrip",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                },
+                "3": {
+                    "label": "fsrecon",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": null,
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-2",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "moddir",
+                                "operator": "startswith",
+                                "value": "anat",
+                                "condition_id": "filter-2",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {},
+            "commands": {
+                "1": {
+                    "code": "SCRIPT {mricrogl_dir}\nimport gl\ngl.windowposition(0,0,1400,1000)\ngl.loadimage(\"{bids_dir}/${path2file}/${filename}\")",
+                    "interper": "direct"
+                },
+                "2": {
+                    "code": "wsl.exe -- bash -lic \"freeview --layout 4 --viewsize 900 800 -viewport axial -v ${wsl_data_dir}/SUBJECTS_DIR/${sub}/mri/orig/001.mgz:opacity=1:grayscale=0,3500 ${wsl_data_dir}/SUBJECTS_DIR/${sub}/mri/mask.nii.gz:colormap=jet:opacity=0.3 -zoom 1.5 -f ${wsl_data_dir}/SUBJECTS_DIR/${sub}/surf/lh.pial:edgecolor=overlay:annot=${wsl_data_dir}/SUBJECTS_DIR/${sub}/label/lh.aparc.annot ${wsl_data_dir}/SUBJECTS_DIR/${sub}/surf/rh.pial:edgecolor=overlay:annot=${wsl_data_dir}/SUBJECTS_DIR/${sub}/label/rh.aparc.annot ${wsl_data_dir}/SUBJECTS_DIR/${sub}/surf/lh.white:edgecolor=red:annot=${wsl_data_dir}/SUBJECTS_DIR/${sub}/label/lh.aparc.annot ${wsl_data_dir}/SUBJECTS_DIR/${sub}/surf/rh.white:edgecolor=red:annot=${wsl_data_dir}/SUBJECTS_DIR/${sub}/label/rh.aparc.annot --hide-3d-slices\"",
+                    "interper": "direct"
+                }
+            }
+        },
+        "3": {
+            "name": "coregistrationHCP",
+            "label": "coregistrationHCP",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                },
+                "2": {
+                    "label": "prepfailed",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "coregistrationHCP",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "set \"SCENE=${hcp_dir}/${sub}/MNINonLinear/Results/${moddir}/hcp_qc.scene\"\npowershell -NoProfile -Command \"[IO.File]::WriteAllText('%SCENE%', ([IO.File]::ReadAllText('${TEMPLATE_SCENE}') -creplace '001','${sub}' -creplace 'rest','${moddir}'))\" && ^\n\"${wb_view}\" -style Fusion -scene-load-hd \"%SCENE%\" 1",
+            "interper": "shell",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-2",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-2",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        },
+        "4": {
+            "name": "checkSFC",
+            "label": "checkSFC",
+            "rater": "rater1",
+            "easyqcid": null,
+            "watch_mode": false,
+            "tags": {
+                "1": {
+                    "label": "needreview",
+                    "value": false
+                }
+            },
+            "scores": {
+                "1": {
+                    "label": "quality",
+                    "num": "0,1,2,3",
+                    "num_": "0,1,2,3",
+                    "value": null
+                }
+            },
+            "code": "\"${wb_view}\" -style Fusion -no-recent-files-dialog \"${surfmodalL}\" \"${surfmodalR}\" \"${sfc_dir}/${easyqcid}/wholemaps.dscalar.nii\"",
+            "interper": "direct",
+            "control": true,
+            "select_filter": null,
+            "qc_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-2",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-2",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "showing": true,
+            "code_exe": null,
+            "time": null,
+            "notes": null,
+            "button": {}
+        }
+    },
+    "result_associations": [
+        {
+            "rule_id": "04c9fb02-1a76-42d5-9a8d-d9590f399fe2",
+            "name": "anat",
+            "keys": [
+                [
+                    "sub",
+                    "sub"
+                ]
+            ],
+            "fields": [
+                [
+                    "anatprep.rater1.score1",
+                    "headmotion"
+                ],
+                [
+                    "anatprep.rater1.score2",
+                    "skullstrip"
+                ],
+                [
+                    "anatprep.rater1.score3",
+                    "fsrecon"
+                ]
+            ],
+            "source_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-2",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "anat",
+                                "condition_id": "filter-2",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "target_filter": {
+                "schema_version": 1,
+                "group_join": "all",
+                "groups": [
+                    {
+                        "group_id": "group-2",
+                        "join": "all",
+                        "conditions": [
+                            {
+                                "column": "mod",
+                                "operator": "==",
+                                "value": "func",
+                                "condition_id": "filter-2",
+                                "enabled": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "trim": true,
+            "ignore_case": true,
+            "discriminator": null,
+            "output_suffix": null
+        }
+    ],
+    "result_columns": [
+        {
+            "names": [
+                "passQC"
+            ],
+            "kind": "python",
+            "source": "cols = [\"headmotion\", \"skullstrip\", \"fsrecon\",\n        \"coregistrationHCP.rater1.score1\", \"checkSFC.rater1.score1\"]\nscores = df[cols].apply(pd.to_numeric, errors=\"coerce\")\ndone = (df[\"mod\"] == \"func\") & scores.notna().all(axis=1)\ndf[\"passQC\"] = (scores >= 2).all(axis=1).where(done)\n"
+        }
+    ]
+}

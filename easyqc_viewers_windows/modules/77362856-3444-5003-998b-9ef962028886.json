@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "77362856-3444-5003-998b-9ef962028886",
+    "scope": "project",
+    "display_order": 110,
+    "module": {
+        "name": "wbview_2_files",
+        "label": "wb_view 2: images and own surfaces, window",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "\"${wb_view}\" -style Fusion -no-recent-files-dialog -window-size 1400 900 -window-pos 50 50 \\\n  \"${hcp_dir}/${sub}/MNINonLinear/T1w.nii.gz\" \\\n  \"${hcp_dir}/${sub}/MNINonLinear/Results/${moddir}/${moddir}.nii.gz\" \\\n  \"${hcp_dir}/${sub}/MNINonLinear/${sub}.L.white.164k_fs_LR.surf.gii\" \\\n  \"${hcp_dir}/${sub}/MNINonLinear/${sub}.R.white.164k_fs_LR.surf.gii\" \\\n  \"${hcp_dir}/${sub}/MNINonLinear/${sub}.L.pial.164k_fs_LR.surf.gii\" \\\n  \"${hcp_dir}/${sub}/MNINonLinear/${sub}.R.pial.164k_fs_LR.surf.gii\"",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "func",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}

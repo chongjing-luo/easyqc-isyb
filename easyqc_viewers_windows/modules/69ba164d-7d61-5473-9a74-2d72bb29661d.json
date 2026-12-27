@@ -1,0 +1,55 @@
+{
+    "schema_version": 1,
+    "module_id": "69ba164d-7d61-5473-9a74-2d72bb29661d",
+    "scope": "project",
+    "display_order": 90,
+    "module": {
+        "name": "mricrogl_4_mosaic",
+        "label": "MRIcroGL 4: many slices at once",
+        "rater": "rater1",
+        "easyqcid": null,
+        "watch_mode": false,
+        "tags": {
+            "1": {
+                "label": "needreview",
+                "value": false
+            }
+        },
+        "scores": {
+            "1": {
+                "label": "quality",
+                "num": "0,1,2,3",
+                "num_": "0,1,2,3",
+                "value": null
+            }
+        },
+        "code": "SCRIPT {mricrogl_dir}\nimport gl\ngl.windowposition(0, 0, 1400, 1000)\ngl.toolformvisible(0)\ngl.scriptformvisible(0)\ngl.loadimage(\"{subjects_dir}/{sub}/mri/orig/001.mgz\")\ngl.minmax(0, 0, 3500)\ngl.overlayload(\"{subjects_dir}/{sub}/mri/mask.nii.gz\")\ngl.colorname(1, \"1red\")\ngl.opacity(1, 30)\ngl.colorbarposition(0)\ngl.mosaic(\"A 65 80 95 110; 125 140 155 170\")",
+        "interper": "direct",
+        "control": true,
+        "select_filter": null,
+        "qc_filter": {
+            "schema_version": 1,
+            "group_join": "all",
+            "groups": [
+                {
+                    "group_id": "group-1",
+                    "join": "all",
+                    "conditions": [
+                        {
+                            "column": "mod",
+                            "operator": "==",
+                            "value": "anat",
+                            "condition_id": "filter-1",
+                            "enabled": true
+                        }
+                    ]
+                }
+            ]
+        },
+        "showing": true,
+        "code_exe": null,
+        "time": null,
+        "notes": null,
+        "button": {}
+    }
+}
